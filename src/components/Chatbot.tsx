@@ -63,7 +63,7 @@ function generateReply(userText: string) {
   const lower = userText.toLowerCase();
   if (lower.includes("pricing")) return "Our pricing depends on the project scope — please share some details and we'll provide a quote.";
   if (lower.includes("services")) return "We offer web & mobile development, UI/UX design, API integration, AI training for students and more.";
-  if (lower.includes("whatsapp") || lower.includes("chat")) return "You can message us directly on WhatsApp at +91 70308 39883 for quick responses.";
+  if (lower.includes("whatsapp") || lower.includes("chat")) return "You can message us directly on WhatsApp at +91 91704 71804 for quick responses.";
   if (lower.includes("hello") || lower.includes("hi")) return "Hello! How can I assist you today?";
   return "Thanks for your message — a team member will get back to you shortly. Meanwhile, could you share a few more details?";
 }

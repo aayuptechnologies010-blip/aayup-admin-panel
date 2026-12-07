@@ -61,6 +61,7 @@ export interface ProjectItem {
   title: string;
   category: string;
   isProduct?: boolean;
+  isActive?: boolean;
   shortDescription: string;
   fullDescription: string;
   image: string;
@@ -367,6 +368,7 @@ export default function AdminProjects() {
         demoType: "Live Demo",
         demoUrl: formData.demoUrl || undefined,
         isProduct: formData.isProduct,
+        isActive: true,
       };
       saveProjectsToStorage([newProj, ...projects]);
       toast({ title: "Project Created", description: `"${formData.title}" added to showcase portfolio.` });
@@ -382,6 +384,18 @@ export default function AdminProjects() {
     toast({ title: "Deleted", description: `"${projectToDelete.title}" has been removed.` });
     setIsDeleteDialogOpen(false);
     setProjectToDelete(null);
+  };
+
+  const handleToggleActive = (project: ProjectItem) => {
+    const currentlyActive = project.isActive !== false;
+    const updated = projects.map((p) =>
+      p.id === project.id ? { ...p, isActive: !currentlyActive } : p
+    );
+    saveProjectsToStorage(updated);
+    toast({
+      title: !currentlyActive ? "Project Activated" : "Project Hidden",
+      description: `"${project.title}" is now ${!currentlyActive ? "visible" : "hidden"} on the website.`,
+    });
   };
 
   // Stats Calculations
@@ -781,11 +795,25 @@ export default function AdminProjects() {
                         <div className="text-[11px] text-slate-400 mt-0.5">{project.team}</div>
                       </TableCell>
 
-                      {/* Status */}
+                      {/* Status (Active / Inactive Toggle) */}
                       <TableCell className="py-3 text-center">
-                        <span className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[10px] inline-block shadow-2xs">
-                          {project.status}
-                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleToggleActive(project)}
+                          title="Click to toggle visibility on website"
+                          className={`px-2.5 py-1 rounded-lg border font-bold text-[10px] inline-flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer ${
+                            project.isActive !== false
+                              ? "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100"
+                              : "bg-slate-100 text-slate-500 border-slate-200 hover:bg-slate-200"
+                          }`}
+                        >
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full ${
+                              project.isActive !== false ? "bg-emerald-500" : "bg-slate-400"
+                            }`}
+                          />
+                          {project.isActive !== false ? "Active" : "Inactive"}
+                        </button>
                       </TableCell>
 
                       {/* Actions */}
@@ -854,9 +882,23 @@ export default function AdminProjects() {
                     )}
                   </div>
                   <div className="absolute top-3 right-3">
-                    <span className="px-2.5 py-1 rounded-lg bg-emerald-500/90 text-white font-bold text-[10px] shadow-sm">
-                      {project.status}
-                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleToggleActive(project)}
+                      title="Click to toggle visibility on website"
+                      className={`px-2.5 py-1 rounded-lg text-white font-bold text-[10px] shadow-sm transition-all cursor-pointer flex items-center gap-1.5 ${
+                        project.isActive !== false
+                          ? "bg-emerald-500/90 hover:bg-emerald-600"
+                          : "bg-slate-600/90 hover:bg-slate-700"
+                      }`}
+                    >
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full ${
+                          project.isActive !== false ? "bg-white" : "bg-slate-300"
+                        }`}
+                      />
+                      {project.isActive !== false ? "Active" : "Inactive"}
+                    </button>
                   </div>
                 </div>
 
